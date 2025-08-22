@@ -1,0 +1,133 @@
+React :
+Tool to build front end application.
+
+
+Think aplication first as how your finalk app shoukd look like
+break UI into components
+
+JS - imperative approcah (how to get there, eg : receipe of sandwich)
+React - declative approach (What i want eg gio to shop and ask for sandwich)
+
+Project :
+To DO List - adding the todo list and and checkbox
+
+
+npm create vite@latest
+project name  . (current location)
+select React
+select JS
+npm i
+npm run dev
+
+
+
+Check out this free resource from HubSpot that contains tons of coding snippets and templates: https://clickhubspot.com/v5ox
+https://github.com/techwithtim/Learn-React-In-One-Project
+
+
+index.html -- where we inject react code
+indect the code in <div id="root"/>
+
+main.jsx - react app begins
+looking for root div 
+and calls <App/>
+
+
+App.jsx : will see some jsx code
+jsx - combination of js and htmlk
+
+
+Component - Is just any fuynction in JS that returns a JSX code
+Always start wil capital letter
+Jsx shoukld have parent element(i.e we can only return on in function)
+
+function App() {
+  return (
+    <>
+      <Text display="Hello"/>
+      <Text display="Whats up!!"/>
+    </>
+  )
+
+
+//disply is thr prop that we can pass from html
+  function Text({display}) {
+    return (<div>
+      <p>{display}</p>
+    </div>
+    );
+  }
+}
+
+
+Condional Rendering :
+
+import './App.css';
+import MovieCard from './components/MovieCard';
+
+function App() {
+  const movieNumber = 1;
+
+  return (
+    <>
+      {movieNumber === 2 ? (
+        <MovieCard
+          movie={{
+            title: "Inception",
+            releaseDate: "2010-07-16",
+            rating: "8.8",
+            url: "https://example.com/inception.jpg"
+          }}
+        />
+      ) : (
+        <MovieCard
+          movie={{
+            title: "SU from SO",
+            releaseDate: "2025-07-16",
+            rating: "8.8",
+            url: "https://example.com/inception.jpg"
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+export default App;
+
+
+
+import MovieCard from "../components/MovieCard";
+.. indicates movie one step behind from pages directory to src, then look for components then MovieCard
+
+
+
+Important :
+when a state change occurs, the entire components is reran or re-rendered
+
+
+Contitional Rendering:
+ <div className="movie-grid">
+                {movies.map(
+                    (movie) =>
+                        movie.title.toLowerCase().startsWith(searchQuery) && (
+                            <MovieCard key={movie.id} movie={movie} />
+
+                  ))}
+</div>
+
+
+Page Routing :
+npm install react-router-dom
+
+function App() {
+
+  return (
+    <main className='main-content'>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/favorites" element={<Favorites />} />
+      </Routes>
+    </main>
+  );
+}
